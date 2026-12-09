@@ -29,3 +29,6 @@ jobs:
         if: github.event_name == 'push'
         run: |
           echo "Это запуск на пуш"
+      - name: Печатаем CI_LABEL из vars
+        run: |
+          echo "CI_LABEL: ${{ vars.CI_LABEL || 'training' }}"
