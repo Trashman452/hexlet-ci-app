@@ -37,8 +37,6 @@ jobs:
           echo "CI_LABEL: ${{ vars.CI_LABEL || 'training' }}"
       - name: Проверяем учебный секрет
         if: ${{ github.event_name == 'workflow_dispatch' }}
-        env:
-          TRAINING_SECRET: ${{ secrets.TRAINING_SECRET }}
         run: |
           test -n "$TRAINING_SECRET"
           echo 'Training secret is available'
