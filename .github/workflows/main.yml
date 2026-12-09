@@ -32,3 +32,5 @@ jobs:
       - name: Печатаем CI_LABEL из vars
         run: |
           echo "CI_LABEL: ${{ vars.CI_LABEL || 'training' }}"
+      - name: Запускаем тесты
+        run: mise run test
