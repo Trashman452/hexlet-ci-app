@@ -32,5 +32,10 @@ jobs:
       - name: Печатаем CI_LABEL из vars
         run: |
           echo "CI_LABEL: ${{ vars.CI_LABEL || 'training' }}"
+      - uses: actions/checkout@v4.4.0
+      - name: Устанавливаем mise и инструменты
+        uses: jdx/mise-action@v2.4.4
+      - name: Устанавливаем зависимости
+        run: mise run setup
       - name: Запускаем тесты
         run: mise run test
