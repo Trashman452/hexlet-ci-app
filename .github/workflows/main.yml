@@ -21,3 +21,11 @@ jobs:
       - name: Проверяем CHECK_LABEL после шага
         run: |
           echo "Вне шага: $CHECK_LABEL"
+      - name: Только для workflow_dispatch
+        if: github.event_name == 'workflow_dispatch'
+        run: |
+          echo "Это ручной запуск (workflow_dispatch)"
+      - name: Только для push
+        if: github.event_name == 'push'
+        run: |
+          echo "Это запуск на пуш"
