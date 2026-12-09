@@ -10,6 +10,8 @@ env:
 jobs:
   test:
     runs-on: ubuntu-latest
+    outputs:
+      report-name: ${{ steps.report-meta.outputs.name }}
     steps:
       - uses: actions/checkout@v4.4.0
       - name: Печатаем CHECK_LABEL и GITHUB_WORKFLOW
@@ -48,6 +50,9 @@ jobs:
         uses: jdx/mise-action@v2.4.4
       - name: Устанавливаем зависимости
         run: mise run setup
+      - name: Определяем имя отчёта
+        id: report-meta
+        run: echo 'name=test-report' >> "$GITHUB_OUTPUT"
       - name: Запускаем тесты
         run: mise run test
       - name: Диагностика упавшего запуска
