@@ -35,11 +35,6 @@ jobs:
       - name: Печатаем CI_LABEL из vars
         run: |
           echo "CI_LABEL: ${{ vars.CI_LABEL || 'training' }}"
-      - name: Проверяем учебный секрет
-        if: ${{ github.event_name == 'workflow_dispatch' }}
-        run: |
-          test -n "$TRAINING_SECRET"
-          echo 'Training secret is available'
       - name: Читаем сведения о репозитории
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
