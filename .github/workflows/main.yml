@@ -26,13 +26,12 @@ jobs:
         run: |
           echo "Это ручной запуск (workflow_dispatch)"
       - name: Только для push
-        if: github.event_name == 'push34'
+        if: github.event_name == 'push'
         run: |
           echo "Это запуск на пуш"
       - name: Печатаем CI_LABEL из vars
         run: |
           echo "CI_LABEL: ${{ vars.CI_LABEL || 'training' }}"
-      - uses: actions/checkout@v4.4.0
       - name: Устанавливаем mise и инструменты
         uses: jdx/mise-action@v2.4.4
       - name: Устанавливаем зависимости
