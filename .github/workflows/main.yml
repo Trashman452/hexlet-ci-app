@@ -55,6 +55,14 @@ jobs:
         run: echo 'name=test-report' >> "$GITHUB_OUTPUT"
       - name: Запускаем тесты
         run: mise run test
+      - name: Сохраняем отчёт тестов
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.report-meta.outputs.name }}
+          path: reports/test-results.xml
+          retention-days: 7
+          if-no-files-found: error
       - name: Диагностика упавшего запуска
         if: ${{ failure() }}
         run: |
