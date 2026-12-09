@@ -13,3 +13,11 @@ jobs:
         run: |
           echo "CHECK_LABEL: $CHECK_LABEL"
           echo "GITHUB_WORKFLOW: $GITHUB_WORKFLOW"
+      - name: Переопределяем CHECK_LABEL
+        env:
+          CHECK_LABEL: step-level
+        run: |
+          echo "Внутри шага: $CHECK_LABEL"
+      - name: Проверяем CHECK_LABEL после шага
+        run: |
+          echo "Вне шага: $CHECK_LABEL"
