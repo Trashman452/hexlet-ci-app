@@ -8,7 +8,7 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4.4.0
       - name: Печатаем CHECK_LABEL и GITHUB_WORKFLOW
         run: |
           echo "CHECK_LABEL: $CHECK_LABEL"
