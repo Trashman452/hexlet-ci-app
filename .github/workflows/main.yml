@@ -4,6 +4,13 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 jobs:
+  lint:
+    runs-on: ubuntu-26.04
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: jdx/mise-action@v5.5.0
+      - run: mise run setup
+      - run: mise run lint
   test:
     name: Test (${{ matrix.os }})
     runs-on: ${{ matrix.os }}
@@ -54,3 +61,18 @@ jobs:
         run: |
           test -s received-report/test-report-ubuntu-24.04/test-results.xml
           test -s received-report/test-report-ubuntu-26.04/test-results.xml
+
+  verify:
+    name: CI result
+    needs: [lint, test]
+    if: ${{ always() }}
+    runs-on: ubuntu-26.04
+    timeout-minutes: 2
+    steps:
+      - name: Require all checks to succeed
+        env:
+          LINT_RESULT: ${{ needs.lint.result }}
+          TEST_RESULT: ${{ needs.test.result }}
+        run: |
+          test "$LINT_RESULT" = success
+          test "$TEST_RESULT" = success
